@@ -1,0 +1,30 @@
+---
+import type { ImageMetadata } from 'astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION } from '../consts';
+
+interface Props {
+	title: string;
+	/** Defaults to the site description. */
+	description?: string;
+	image?: ImageMetadata;
+}
+
+const { title, description = SITE_DESCRIPTION, image } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+	<head>
+		<BaseHead title={title} description={description} image={image} />
+	</head>
+	<body class="flex min-h-screen flex-col bg-paper font-sans leading-relaxed text-slate-700 antialiased selection:bg-frost/30 dark:bg-midnight dark:text-snow-dim">
+		<Header />
+		<main class="mx-auto w-full max-w-2xl flex-1 px-6 py-16">
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>

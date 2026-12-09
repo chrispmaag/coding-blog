@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import PostList from '../../components/PostList.astro';
+import { SITE_TITLE } from '../../consts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { collectTags } from '../../utils/tags';
+
+export async function getStaticPaths() {
+	const tags = collectTags(await getCollection('blog'));
+	return tags.map((tag) => ({ params: { tag: tag.slug }, props: tag }));
+}
+
+const { name, slug, posts } = Astro.props;
+---
+
+<BaseLayout
+	title={`${name} · ${SITE_TITLE}`}
+	description={`Posts tagged "${name}".`}
+>
+	<header class="mb-12">
+		<a
+			href="/tags/"
+			class="font-mono text-xs text-slate-500 transition-colors hover:text-frost-deep dark:text-steel dark:hover:text-frost"
+		>
+			&larr; All tags
+		</a>
+		<h1 class="mt-8 text-2xl font-semibold tracking-tight text-slate-900 dark:text-snow">
+			<span class="font-mono text-frost-deep dark:text-frost">#</span>
+			{name}
+		</h1>
+		<p class="mt-3 font-mono text-xs text-slate-500 dark:text-steel">
+			{posts.length} {posts.length === 1 ? 'post' : 'posts'}
+		</p>
+	</header>
+	<PostList posts={posts} activeTag={slug} />
+</BaseLayout>

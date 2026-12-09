@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE_TITLE } from '../../consts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { collectTags, tagHref } from '../../utils/tags';
+
+const tags = collectTags(await getCollection('blog'));
+---
+
+<BaseLayout title={`Tags · ${SITE_TITLE}`} description="Browse posts by topic.">
+	<header class="mb-12">
+		<h1 class="text-2xl font-semibold tracking-tight text-slate-900 dark:text-snow">
+			Tags
+		</h1>
+		<p class="mt-3 text-slate-600 dark:text-slate-400">
+			Browse posts by topic.
+		</p>
+	</header>
+
+	{tags.length === 0 ? (
+		<p class="text-slate-500 dark:text-steel">
+			No tags yet. Add <code class="font-mono text-sm">tags: ['...']</code> to a
+			post's frontmatter.
+		</p>
+	) : (
+		<ul class="divide-y divide-slate-200 border-y border-slate-200 dark:divide-hairline dark:border-hairline">
+			{tags.map((tag) => (
+				<li>
+					<a
+						href={tagHref(tag.name)}
+						class="group flex items-baseline justify-between py-3.5"
+					>
+						<span class="font-mono text-sm text-slate-700 transition-colors group-hover:text-frost-deep dark:text-snow-dim dark:group-hover:text-frost">
+							<span class="text-slate-400 dark:text-steel">#</span>
+							{tag.name}
+						</span>
+						<span class="font-mono text-xs tabular-nums text-slate-500 dark:text-steel">
+							{tag.posts.length}
+						</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	)}
+</BaseLayout>

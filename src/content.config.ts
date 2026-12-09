@@ -14,6 +14,10 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
+			// Describes the hero image for screen readers; optional so older posts still validate.
+			heroImageAlt: z.string().optional(),
+			// Optional, so existing posts without tags still validate.
+			tags: z.array(z.string()).default([]),
 		}),
 });
 

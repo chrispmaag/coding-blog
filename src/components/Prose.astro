@@ -1,0 +1,46 @@
+---
+// Long-form typography shared by blog posts and standalone pages (About, etc.).
+// Kept as Tailwind utilities so the palette lives in one place: src/styles/global.css.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+
+const proseClasses = [
+	'prose prose-slate dark:prose-invert max-w-none',
+	// Palette: light mode
+	'[--tw-prose-links:var(--color-frost-deep)] [--tw-prose-quote-borders:var(--color-frost-deep)]',
+	// Palette: dark mode (prose-invert reads the --tw-prose-invert-* variables)
+	'[--tw-prose-invert-body:var(--color-snow-dim)] [--tw-prose-invert-headings:var(--color-snow)]',
+	'[--tw-prose-invert-bold:var(--color-snow)] [--tw-prose-invert-links:var(--color-frost)]',
+	'[--tw-prose-invert-code:var(--color-snow)] [--tw-prose-invert-quotes:var(--color-snow-dim)]',
+	'[--tw-prose-invert-quote-borders:var(--color-frost)] [--tw-prose-invert-counters:var(--color-steel)]',
+	'[--tw-prose-invert-bullets:var(--color-hairline)] [--tw-prose-invert-hr:var(--color-hairline)]',
+	'[--tw-prose-invert-th-borders:var(--color-hairline)] [--tw-prose-invert-td-borders:var(--color-hairline)]',
+	'[--tw-prose-invert-captions:var(--color-steel)]',
+	// Headings
+	'prose-headings:font-semibold prose-headings:tracking-tight prose-h2:mt-14 prose-h2:border-t prose-h2:border-slate-200 prose-h2:pt-8 dark:prose-h2:border-hairline',
+	// Links: no underline, a hairline that firms up on hover
+	'prose-a:font-normal prose-a:no-underline prose-a:border-b prose-a:border-current/30 prose-a:transition-colors hover:prose-a:border-current',
+	// Code blocks: flat slate surface (overrides Shiki's inline background)
+	'prose-pre:rounded-md prose-pre:border prose-pre:border-hairline prose-pre:bg-surface! prose-pre:px-5 prose-pre:py-4 prose-pre:text-[13px] prose-pre:leading-relaxed',
+	// Inline code: no backticks, small slate chip
+	'prose-code:font-normal prose-code:before:content-none prose-code:after:content-none',
+	'[&_:not(pre)>code]:rounded [&_:not(pre)>code]:border [&_:not(pre)>code]:border-slate-200 [&_:not(pre)>code]:bg-paper-raised [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:text-[0.85em]',
+	'dark:[&_:not(pre)>code]:border-hairline dark:[&_:not(pre)>code]:bg-surface',
+	// Blockquotes: callout-style surface, no italics or curly quotes
+	'prose-blockquote:not-italic prose-blockquote:font-normal prose-blockquote:border-l-2 prose-blockquote:rounded-r-md prose-blockquote:bg-paper-raised prose-blockquote:py-0.5 prose-blockquote:pr-5 dark:prose-blockquote:bg-surface',
+	'[&_blockquote_p]:before:content-none [&_blockquote_p]:after:content-none',
+	// Images and tables
+	// Captions: an *italic line* directly under an image in Markdown renders as a small centered caption
+	'[&_p:has(>img)]:text-center [&_p:has(>img)>em]:mt-3 [&_p:has(>img)>em]:block [&_p:has(>img)>em]:text-sm [&_p:has(>img)>em]:text-slate-500 [&_p:has(>img)>em]:not-italic dark:[&_p:has(>img)>em]:text-steel',
+	'[&_p:has(>img)>img]:mb-0',
+	'prose-img:rounded-md prose-img:border prose-img:border-slate-200 dark:prose-img:border-hairline',
+	'prose-th:font-mono prose-th:text-xs prose-th:font-medium prose-th:uppercase prose-th:tracking-wide',
+];
+---
+
+<div class:list={[proseClasses, className]}>
+	<slot />
+</div>

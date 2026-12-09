@@ -1,0 +1,86 @@
+---
+import { SITE_TITLE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Project {
+	name: string;
+	/** Plain text. Put URLs in `links`, not here. */
+	description: string;
+	stack: string[];
+	/** Where clicking the card goes (live site, write-up, ...). */
+	href: string;
+	/** Optional secondary links shown on the card, e.g. the source repo. */
+	links?: { label: string; href: string }[];
+}
+
+// Placeholder entries: replace with your own projects.
+const projects: Project[] = [
+	{
+		name: 'Short Fuse',
+		description:
+			'A cooperative deduction game built using a team of agents. For more details, check out the repository on GitHub.',
+		stack: ['Agents'],
+		href: 'https://chrispmaag.github.io/short-fuse/',
+		links: [
+			{ label: 'GitHub', href: 'https://github.com/chrispmaag/short-fuse' },
+		],
+	},
+	{
+		name: 'Hidden Five',
+		description:
+			'A deduction game built using a team of agents. For more details, check out the repository on GitHub.',
+		stack: ['Agents'],
+		href: 'https://chrispmaag.github.io/hidden-five/',
+		links: [
+			{ label: 'GitHub', href: 'https://github.com/chrispmaag/hidden-five' },
+		],
+	},
+];
+---
+
+<BaseLayout title={`Projects · ${SITE_TITLE}`} description="Things I've built.">
+	<header class="mb-12">
+		<h1 class="text-2xl font-semibold tracking-tight text-slate-900 dark:text-snow">
+			Projects
+		</h1>
+		<p class="mt-3 text-slate-600 dark:text-slate-400">
+			Things I've built, and what I learned building them.
+		</p>
+	</header>
+
+	<ul class="grid gap-4">
+		{projects.map((project) => (
+			<li class="group relative rounded-md border border-slate-200 bg-paper-raised p-5 transition-colors hover:border-slate-300 dark:border-hairline dark:bg-surface dark:hover:border-steel/40">
+				<h2 class="font-semibold tracking-tight text-slate-900 transition-colors group-hover:text-frost-deep dark:text-snow dark:group-hover:text-frost">
+					{/* The ::after overlay makes the whole card clickable; the links below sit above it. */}
+					<a
+						href={project.href}
+						class="after:absolute after:inset-0 after:rounded-md focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-1 focus-visible:after:outline-frost"
+					>
+						{project.name}
+					</a>
+				</h2>
+				<p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+					{project.description}
+				</p>
+				<div class="mt-4 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-slate-500 dark:text-steel">
+					<span>{project.stack.join(' · ')}</span>
+					{project.links && project.links.length > 0 && (
+						<span class="relative z-10 flex gap-4">
+							{project.links.map((link) => (
+								<a
+									href={link.href}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="transition-colors hover:text-frost-deep dark:hover:text-frost"
+								>
+									{link.label} &nearr;
+								</a>
+							))}
+						</span>
+					)}
+				</div>
+			</li>
+		))}
+	</ul>
+</BaseLayout>

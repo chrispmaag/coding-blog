@@ -1,0 +1,36 @@
+---
+import { tagHref, tagSlug } from '../utils/tags';
+
+interface Props {
+	tags: string[];
+	/** Slug of the tag whose page is being viewed; that pill gets the accent. */
+	active?: string;
+	class?: string;
+}
+
+const { tags, active, class: className } = Astro.props;
+---
+
+{tags.length > 0 && (
+	<ul class:list={['flex flex-wrap gap-1.5', className]} aria-label="Tags">
+		{tags.map((tag) => {
+			const isActive = tagSlug(tag) === active;
+			return (
+				<li>
+					<a
+						href={tagHref(tag)}
+						aria-current={isActive ? 'page' : undefined}
+						class:list={[
+							'block rounded border px-1.5 py-px font-mono text-[11px] leading-5 transition-colors',
+							isActive
+								? 'border-frost-deep/50 bg-frost-deep/10 text-frost-deep dark:border-frost/50 dark:bg-frost/10 dark:text-frost'
+								: 'border-slate-200 bg-paper-raised text-slate-500 hover:border-frost-deep/50 hover:text-frost-deep dark:border-hairline dark:bg-surface dark:text-steel dark:hover:border-frost/50 dark:hover:text-frost',
+						]}
+					>
+						{tag}
+					</a>
+				</li>
+			);
+		})}
+	</ul>
+)}

@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+import TagList from './TagList.astro';
+
+interface Props {
+	posts: CollectionEntry<'blog'>[];
+	/** Slug of the tag page being viewed, to highlight that pill. */
+	activeTag?: string;
+}
+
+const { posts, activeTag } = Astro.props;
+---
+
+<ul class="divide-y divide-slate-200 border-y border-slate-200 dark:divide-hairline dark:border-hairline">
+	{posts.map((post) => (
+		<li class="group relative grid gap-x-8 gap-y-1.5 py-6 sm:grid-cols-[6.5rem_1fr]">
+			<FormattedDate
+				date={post.data.pubDate}
+				class="pt-1 font-mono text-xs tabular-nums text-slate-500 dark:text-steel"
+			/>
+			<div class="min-w-0">
+				<h3 class="text-base font-semibold tracking-tight text-slate-900 transition-colors group-hover:text-frost-deep dark:text-snow dark:group-hover:text-frost">
+					{/* The ::after overlay makes the whole row clickable without nesting the tag links inside it. */}
+					<a
+						href={`/blog/${post.id}/`}
+						class="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-sm focus-visible:after:outline focus-visible:after:outline-1 focus-visible:after:outline-frost"
+					>
+						{post.data.title}
+					</a>
+				</h3>
+				<p class="mt-1 line-clamp-2 text-sm text-pretty text-slate-600 dark:text-slate-400">
+					{post.data.description}
+				</p>
+				<TagList
+					tags={post.data.tags}
+					active={activeTag}
+					class="relative z-10 mt-3 w-fit"
+				/>
+			</div>
+		</li>
+	))}
+</ul>
