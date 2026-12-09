@@ -5,10 +5,11 @@ description:
   online multiplayer board games.'
 pubDate: 'Dec 09 2026'
 tags: ['agents', 'claude-code', 'game-dev', 'retrospective']
-heroImage: '../../assets/subagents-short-fuse.jpg'
+heroImage: '../../assets/subagents-short-fuse.png'
 heroImageAlt:
-  'Short Fuse game board: the player and an AI partner each hold two racks of
-  numbered wires, with equipment cards, an action log, and team chat alongside.'
+  "Short Fuse mid-game: the turn banner and detonator, the AI partner's wire
+  racks with several wires revealed, and the number track with 3, 7 and 11
+  checked off."
 ---
 
 ## Context

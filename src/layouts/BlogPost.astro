@@ -64,9 +64,12 @@ const {
 
 		{heroImage && (
 			<Image
-				width={1020}
 				src={heroImage}
 				alt={heroImageAlt ?? ''}
+				width={1248}
+				widths={[624, 1248]}
+				sizes="(min-width: 672px) 624px, calc(100vw - 3rem)"
+				quality={90}
 				class="mb-12 w-full rounded-md border border-slate-200 dark:border-hairline"
 			/>
 		)}
